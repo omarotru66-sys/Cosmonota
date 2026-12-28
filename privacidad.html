@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidad de Cerebro</title>
+<meta name="description" content="Qué guarda Cerebro, dónde lo guarda y cómo borrarlo.">
+<meta name="theme-color" content="#070d18">
+<link rel="icon" href="medios/icono.png">
+<style>
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(medios/letra-400.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(medios/letra-700.woff2) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#070d18;color:#f0f4fa;font:400 19px/1.6 Atkinson,Verdana,sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 22px}
+header{padding-top:24px}
+header a{display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:700;text-decoration:none}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.06;letter-spacing:-.022em;margin:56px 0 0}
+h2{font-size:26px;line-height:1.2;margin:46px 0 0}
+p,ul{margin:14px 0 0;color:#cdd7e5;text-wrap:pretty}
+ul{padding-left:1.2em}
+li+li{margin-top:8px}
+b{color:#f0f4fa}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:#ffd97a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+code{font:inherit;color:#f0f4fa;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:70px;padding-block:26px 40px;border-top:1px solid #2c3c52;color:#b4c1d3;font-size:17px}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="medios/icono.png" alt="" width="38" height="38">Cerebro</a></header>
+<main>
+<h1>Privacidad</h1>
+<p>Cerebro es un programa para Windows que guarda tus notas. Quien lo hace no recibe tus notas ni tus datos: no hay un servidor de Cerebro, ni estadísticas, ni anuncios.</p>
+
+<h2>Qué se guarda y dónde</h2>
+<ul>
+<li><b>En tu PC:</b> tus notas y tus ajustes, en <code>%APPDATA%\Cerebro</code>. Las propuestas de tus IA esperan en la carpeta <code>.cerebro</code> de tu usuario hasta que las guardas o las descartas.</li>
+<li><b>En tu Google Drive, solo si entras con Google:</b> una copia de tus notas en el espacio privado que Drive reserva a cada programa, para que las tengas en otro PC. Y una carpeta «Cerebro» con un documento por tema, para que puedas leerlos o dárselos a una IA. Esa carpeta se puede apagar en el programa.</li>
+</ul>
+
+<h2>Qué le pide a Google</h2>
+<ul>
+<li><b>Tu nombre, tu correo y el identificador de tu cuenta,</b> para saber con qué cuenta entraste y mostrártela. Se quedan en tu PC.</li>
+<li><b>Permiso para usar sus propios archivos en tu Drive.</b> Cerebro solo puede ver y cambiar los archivos que crea él. No puede ver el resto de tu Drive, ni tu correo, ni tus fotos.</li>
+</ul>
+<p>La llave de tu sesión se guarda en tu PC, cifrada por Windows. Los datos que vienen de Google se usan solo para que el programa funcione: no se venden, no se usan para anuncios y no los lee ninguna persona. El uso que hace Cerebro de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos del usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
+
+<h2>Las IA que conectes</h2>
+<p>Cerebro no envía tus notas a ninguna IA por su cuenta. Si conectas una, como Claude o Cursor, esa IA puede leer las notas de tu mapa cuando le hablas, y lo que lee lo trata la empresa que la hace según sus propias normas. Puedes desconectarla cuando quieras.</p>
+
+<h2>Otras conexiones</h2>
+<p>El corrector ortográfico puede descargar de Google el diccionario de tu idioma. Tus textos se corrigen en tu PC y no se envían. Esta página está alojada en GitHub, que registra las visitas según <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">su política</a>.</p>
+
+<h2>Cómo borrar todo</h2>
+<ul>
+<li><b>En tu PC:</b> desinstala el programa y borra las carpetas <code>%APPDATA%\Cerebro</code> y <code>.cerebro</code>.</li>
+<li><b>En Google Drive:</b> borra la carpeta «Cerebro». Luego abre los ajustes de Drive, «Gestionar aplicaciones», y en Cerebro elige borrar los datos ocultos.</li>
+<li><b>El permiso:</b> quítalo en <a href="https://myaccount.google.com/connections">las conexiones de tu cuenta de Google</a>.</li>
+</ul>
+
+<h2>Preguntas y cambios</h2>
+<p>Escribe en <a href="https://github.com/omarotru66-sys/CEREBRO/issues">la página del proyecto en GitHub</a>; lo que pongas ahí es público, así que no incluyas datos personales. Si algo de esto cambia, se dirá en esta página antes de que ocurra.</p>
+</main>
+<footer><a href="./">Inicio</a><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones</a><span>En vigor desde el 28 de diciembre de 2026</span></footer>
+</body>
+</html>
