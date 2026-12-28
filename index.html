@@ -49,7 +49,7 @@ p{text-wrap:pretty}
 .bajar:focus-visible{border-radius:31px}
 .bajar svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dicho .pie,.final .pie{margin-top:14px;font-size:17px;color:var(--suave)}
-.gesto{position:absolute;z-index:1;left:var(--lado);bottom:26px;display:flex;align-items:center;gap:14px;font-size:17px;color:var(--suave);text-shadow:0 1px 12px #070d18}
+.gesto{position:absolute;z-index:1;left:var(--lado);bottom:26px}
 .gesto button{width:44px;height:44px;flex:none;border:1px solid var(--linea);border-radius:50%;background:#111b2bd9;color:var(--tinta);cursor:pointer;display:grid;place-items:center;padding:0}
 .gesto button:hover{background:#24344a}
 .gesto svg{width:16px;height:16px;fill:currentColor}
@@ -95,7 +95,7 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;padd
 @media(max-width:1180px){
   .portada{min-height:0}
   .portada video{position:relative;inset:auto;order:3;height:auto;aspect-ratio:1/1;max-height:76vh;object-position:70% 50%;margin-top:-20px;-webkit-mask:linear-gradient(transparent,#000 13%,#000 86%,transparent);mask:linear-gradient(transparent,#000 13%,#000 86%,transparent)}
-  .gesto{position:static;order:4;padding:0 var(--lado)}
+  .gesto{bottom:14px}
   .portada::after{display:none}
   .dicho{width:auto;min-width:0;max-width:700px;padding:12px var(--lado) 16px;margin:0}
   .nota,.propone,.instalar{grid-template-columns:minmax(0,1fr)}
@@ -125,7 +125,7 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;padd
     <a class="bajar" href="Cerebro-Instalador.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
     <p class="pie" data-pie aria-live="polite">Gratis. 99 MB, para Windows 10 u 11 de 64 bits.</p>
   </div>
-  <div class="gesto"><button type="button" id="pausa" aria-label="Parar el vídeo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><span>Mantén presionado un tema y ves con qué se une.</span></div>
+  <div class="gesto"><button type="button" id="pausa" aria-label="Parar el vídeo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
 </header>
 
 <main>
