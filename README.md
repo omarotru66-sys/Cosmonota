@@ -2,7 +2,7 @@
 
 Programa gratis para Windows que guarda tus notas en un mapa de planetas. Claude, ChatGPT y las demás IA las leen, y dejas de explicar lo mismo en cada chat.
 
-**[Descargar para Windows](Cosmonota-Instalador.exe?raw=true)** (99 MB, Windows 10 u 11 de 64 bits).
+**[Descargar para Windows](https://omarotru66-sys.github.io/Cosmonota/)** (99 MB, Windows 10 u 11 de 64 bits).
 
 Si Windows muestra «Windows protegió su PC», pulsa **Más información** y luego **Ejecutar de todas formas**. Sale porque el programa es nuevo y aún no lleva una firma de pago.
 
