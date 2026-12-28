@@ -10,8 +10,8 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Cerebro para Windows">
 <meta property="og:description" content="Tus notas en un mapa que también leen tus IA. Gratis.">
-<meta property="og:url" content="https://omarotru66-sys.github.io/cerebro/">
-<meta property="og:image" content="https://omarotru66-sys.github.io/cerebro/medios/compartir.jpg">
+<meta property="og:url" content="https://omarotru66-sys.github.io/CEREBRO/">
+<meta property="og:image" content="https://omarotru66-sys.github.io/CEREBRO/medios/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="medios/icono.png">
 <link rel="preload" as="font" type="font/woff2" href="medios/letra-700.woff2" crossorigin>
@@ -122,8 +122,8 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;just
   <div class="dicho">
     <h1><span>Escribe una vez</span> <span>quién eres.</span> <span>Tus IA ya lo saben.</span></h1>
     <p>Cerebro guarda tus notas en un mapa de planetas. Claude, ChatGPT y las demás IA las leen, y dejas de explicar lo mismo en cada chat.</p>
-    <a class="bajar" href="https://github.com/omarotru66-sys/cerebro/releases/latest/download/Cerebro-Instalador.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
-    <p class="pie" data-pie>Gratis. 109 MB, para Windows 10 u 11 de 64 bits.</p>
+    <a class="bajar" href="Cerebro-Instalador.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
+    <p class="pie" data-pie aria-live="polite">Gratis. 99 MB, para Windows 10 u 11 de 64 bits.</p>
   </div>
   <div class="gesto"><button type="button" id="pausa" aria-label="Parar el vídeo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><span>Mantén presionado un tema y ves con qué se une.</span></div>
 </header>
@@ -177,20 +177,21 @@ footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;just
 
   <section class="final">
     <h2>Empieza por ti</h2>
-    <a class="bajar" href="https://github.com/omarotru66-sys/cerebro/releases/latest/download/Cerebro-Instalador.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
-    <p class="pie" data-pie>Gratis. 109 MB, para Windows 10 u 11 de 64 bits.</p>
+    <a class="bajar" href="Cerebro-Instalador.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
+    <p class="pie" data-pie aria-live="polite">Gratis. 99 MB, para Windows 10 u 11 de 64 bits.</p>
     <img class="sol" src="medios/sol.webp" width="1360" height="640" alt="" loading="lazy">
   </section>
 </main>
-<footer><span>Cerebro 1.1</span><a href="https://github.com/omarotru66-sys/cerebro/releases">Todas las versiones</a></footer>
+<footer><span>Cerebro 1.1</span><a href="https://github.com/omarotru66-sys/CEREBRO">Ver en GitHub</a></footer>
 
 <script>
 const v = document.getElementById('mapa'), b = document.getElementById('pausa'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const pinta = () => { b.setAttribute('aria-label', v.paused ? 'Mover el mapa' : 'Parar el vídeo'); b.querySelector('path').setAttribute('d', v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'); };
 v.onplay = v.onpause = pinta; b.onclick = () => v.paused ? v.play() : v.pause();
 if (!quieto.matches) v.play().catch(pinta); pinta();
-// En el móvil o en otro sistema se avisa antes de bajar 109 MB que no sirven ahí
+// En el móvil o en otro sistema se avisa antes de bajar 99 MB que no sirven ahí
 if (!/Windows NT/.test(navigator.userAgent)) document.querySelectorAll('[data-pie]').forEach(p => p.textContent = 'Es solo para Windows 10 u 11. Abre esta página en tu PC para instalarlo.');
+else document.querySelectorAll('.bajar').forEach(a => a.addEventListener('click', () => a.nextElementSibling.innerHTML = 'Se está descargando. Si Windows te avisa, sigue <a href="#instalar">estos pasos</a>.'));
 </script>
 </body>
 </html>
