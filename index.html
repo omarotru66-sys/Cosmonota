@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerebro: tus notas en un mapa que también leen tus IA</title>
+<meta name="description" content="Programa gratis para Windows. Escribe tus notas una vez y Claude, ChatGPT y las demás IA las leen.">
+<meta name="theme-color" content="#070d18">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cerebro para Windows">
+<meta property="og:description" content="Tus notas en un mapa que también leen tus IA. Gratis.">
+<meta property="og:url" content="https://omarotru66-sys.github.io/cerebro/">
+<meta property="og:image" content="https://omarotru66-sys.github.io/cerebro/medios/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="medios/icono.png">
+<link rel="preload" as="font" type="font/woff2" href="medios/letra-700.woff2" crossorigin>
+<style>
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(medios/letra-400.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:600;font-display:swap;src:url(medios/letra-600.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(medios/letra-700.woff2) format("woff2")}
+:root{color-scheme:dark;--cielo:#070d18;--hoja:#111b2b;--linea:#2c3c52;--tinta:#f0f4fa;--suave:#b4c1d3;--sol:#ffd97a;--lado:clamp(22px,5.5vw,96px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cielo);color:var(--tinta);font:400 clamp(18px,1.1vw + 6px,21px)/1.55 Atkinson,Verdana,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--sol)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2{font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(38px,4vw,78px);line-height:1.04}
+h1 span{display:block;white-space:nowrap}
+h2{font-size:clamp(34px,3.7vw,60px);line-height:1.06}
+p{text-wrap:pretty}
+.suave{color:var(--suave)}
+
+/* Portada: el mapa real del programa, con el texto en la parte vacía del cielo */
+.portada{position:relative;min-height:min(100svh,1200px);display:flex;flex-direction:column;overflow:hidden}
+.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.portada::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,var(--cielo));pointer-events:none}
+.marca{position:relative;z-index:1;display:flex;align-items:center;gap:12px;padding:24px var(--lado);font-size:24px;font-weight:700}
+.marca img{width:38px;height:38px}
+.dicho{position:relative;z-index:1;margin:auto 0;padding:12px 0 96px var(--lado);width:min(42%,760px);text-shadow:0 1px 18px #070d18}
+.dicho>p{margin-top:24px;max-width:31em}
+.bajar{display:inline-flex;align-items:center;gap:13px;min-height:62px;margin-top:34px;padding:10px 30px 10px 25px;border-radius:31px;background:var(--sol);color:#1b1203;font-size:21px;font-weight:700;line-height:1.2;text-decoration:none;text-shadow:none;transition:background .15s}
+.bajar:hover{background:#ffe9b0;color:#1b1203}
+.bajar:active{background:#f2c654}
+.bajar:focus-visible{border-radius:31px}
+.bajar svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dicho .pie,.final .pie{margin-top:14px;font-size:17px;color:var(--suave)}
+.gesto{position:absolute;z-index:1;left:var(--lado);bottom:26px;display:flex;align-items:center;gap:14px;font-size:17px;color:var(--suave);text-shadow:0 1px 12px #070d18}
+.gesto button{width:44px;height:44px;flex:none;border:1px solid var(--linea);border-radius:50%;background:#111b2bd9;color:var(--tinta);cursor:pointer;display:grid;place-items:center;padding:0}
+.gesto button:hover{background:#24344a}
+.gesto svg{width:16px;height:16px;fill:currentColor}
+.gesto button:focus-visible{border-radius:50%}
+
+/* Qué hace: la foto sale por un lado de la página */
+.parte{display:grid;align-items:center;gap:clamp(30px,5vw,88px);padding-block:clamp(60px,8.5vw,138px)}
+.parte h2+p{margin-top:24px}
+.parte p+p{margin-top:16px}
+.parte .texto{max-width:27em}
+.nota{grid-template-columns:minmax(300px,31fr) 69fr;padding-left:var(--lado)}
+.nota img{width:100%;border-radius:18px 0 0 18px;border:1px solid var(--linea);border-right:0}
+.propone{grid-template-columns:minmax(0,54fr) minmax(300px,46fr);padding-inline:var(--lado)}
+.propone img{width:100%;border-radius:26px;border:1px solid var(--linea)}
+
+.tuyo{padding:clamp(56px,7vw,112px) var(--lado);background:var(--hoja)}
+.tuyo dl{margin-top:clamp(30px,3.6vw,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,4vw,72px)}
+.tuyo dt{font-size:1.24em;font-weight:700;line-height:1.25}
+.tuyo dd{margin-top:10px;color:var(--suave)}
+
+.instalar{display:grid;grid-template-columns:minmax(280px,31fr) 69fr;gap:clamp(30px,5vw,88px);padding:clamp(60px,8.5vw,138px) var(--lado)}
+.instalar ol{list-style:none;padding:0;counter-reset:n;max-width:38em}
+.instalar li{counter-increment:n;position:relative;padding:0 0 34px 68px}
+.instalar li:last-child{padding-bottom:0}
+.instalar li::before{content:counter(n);position:absolute;left:0;top:-5px;width:42px;height:42px;border-radius:50%;background:var(--tinta);color:var(--cielo);font-weight:700;display:grid;place-items:center}
+.instalar li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:14px;width:2px;background:var(--linea)}
+.instalar li b{display:block;font-size:1.16em;line-height:1.35}
+.instalar li p{margin-top:6px;color:var(--suave)}
+.instalar li strong{color:var(--tinta);font-weight:600}
+code{font:inherit;overflow-wrap:anywhere;color:var(--tinta)}
+
+.dudas{padding:0 var(--lado) clamp(60px,8vw,128px)}
+.dudas dl{margin-top:clamp(24px,3vw,44px);max-width:1080px}
+.dudas div{display:grid;grid-template-columns:minmax(220px,5fr) 8fr;gap:8px 40px;padding:22px 0;border-top:1px solid var(--linea)}
+.dudas dt{font-weight:600}
+.dudas dd{color:var(--suave)}
+
+.final{padding:clamp(40px,6vw,96px) var(--lado) 0;text-align:center;overflow:hidden}
+.final .sol{width:min(1100px,170vw);max-width:none;margin:-10px 50% 0;transform:translateX(-50%);-webkit-mask:radial-gradient(50% 96% at 50% 100%,#000 30%,transparent);mask:radial-gradient(50% 96% at 50% 100%,#000 30%,transparent)}
+.final h2,.final a,.final p{position:relative;z-index:1}
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;padding:24px var(--lado) 30px;background:var(--hoja);color:var(--suave);font-size:17px}
+
+@media(max-width:1180px){
+  .portada{min-height:0}
+  .portada video{position:relative;inset:auto;order:3;height:auto;aspect-ratio:1/1;max-height:76vh;object-position:70% 50%;margin-top:-20px;-webkit-mask:linear-gradient(transparent,#000 13%,#000 86%,transparent);mask:linear-gradient(transparent,#000 13%,#000 86%,transparent)}
+  .gesto{position:static;order:4;padding:0 var(--lado)}
+  .portada::after{display:none}
+  .dicho{width:auto;min-width:0;max-width:700px;padding:12px var(--lado) 16px;margin:0}
+  .nota,.propone,.instalar{grid-template-columns:minmax(0,1fr)}
+  .nota img{width:max(100%,680px);max-width:none;border-radius:16px 0 0 16px;object-fit:cover}
+  .nota{overflow:hidden}
+  .propone .texto{order:-1}
+  .tuyo dl{grid-template-columns:1fr}
+  .dudas div{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .marca{padding-top:18px}
+  .bajar{width:100%;justify-content:center}
+  .propone{padding-inline:var(--lado) 0}
+  .propone img{width:560px;max-width:none;border-radius:20px 0 0 0;}
+  .propone{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bajar{transition:none}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="marca"><img src="medios/icono.png" alt="" width="38" height="38">Cerebro</div>
+  <video id="mapa" muted loop playsinline preload="auto" poster="medios/mapa.webp" width="1920" height="1080" aria-label="El mapa de Cerebro: al mantener presionado el tema «Café Nube», se iluminan las notas unidas a él y las demás se apagan."><source src="medios/mapa.mp4" type="video/mp4"></video>
+  <div class="dicho">
+    <h1><span>Escribe una vez</span> <span>quién eres.</span> <span>Tus IA ya lo saben.</span></h1>
+    <p>Cerebro guarda tus notas en un mapa de planetas. Claude, ChatGPT y las demás IA las leen, y dejas de explicar lo mismo en cada chat.</p>
+    <a class="bajar" href="https://github.com/omarotru66-sys/cerebro/releases/latest/download/Cerebro-Instalador.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
+    <p class="pie" data-pie>Gratis. 109 MB, para Windows 10 u 11 de 64 bits.</p>
+  </div>
+  <div class="gesto"><button type="button" id="pausa" aria-label="Parar el vídeo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><span>Mantén presionado un tema y ves con qué se une.</span></div>
+</header>
+
+<main>
+  <section class="parte nota">
+    <div class="texto">
+      <h2>Haz clic y ahí está todo</h2>
+      <p>Cada nota tiene su texto, sus datos, sus tareas y las notas que van dentro.</p>
+      <p class="suave">Si escribes <code>[[Mi estilo]]</code>, el cable entre las dos aparece solo. Las IA siguen esos cables: cuando les hablas de Café Nube, también leen cómo escribes y cuánto cobras.</p>
+    </div>
+    <img src="medios/nota.webp" width="1800" height="1125" loading="lazy" alt="La nota «Café Nube» abierta junto al mapa, con su estado, la fecha de entrega, cuatro tareas y sus subtemas.">
+  </section>
+
+  <section class="parte propone">
+    <img src="medios/propuesta.webp" width="1360" height="1078" loading="lazy" alt="Claude propone cambiar la fecha de entrega: tachado, «14 de marzo»; en verde, «28 de marzo». Debajo, los botones Guardar y Descartar.">
+    <div class="texto">
+      <h2>«Guarda esto en mi cerebro»</h2>
+      <p>Díselo a Claude y te prepara la nota o el cambio. Ves qué quita y qué pone, y decides tú. Nada entra sin tu permiso.</p>
+      <p class="suave">Funciona con las IA instaladas en tu PC: Claude, Claude Code, Cursor o Codex. Los chats de la web solo leen.</p>
+    </div>
+  </section>
+
+  <section class="tuyo">
+    <h2>Tus textos son tuyos</h2>
+    <dl>
+      <div><dt>Están en tu PC</dt><dd>Funciona sin internet y sin crear ninguna cuenta.</dd></div>
+      <div><dt>Y en tu Google, si quieres</dt><dd>Entras en cualquier PC y están todas, sin pasar carpetas. La primera vez, el programa te guía para prepararlo en unos minutos.</dd></div>
+      <div><dt>En ningún sitio más</dt><dd>Cerebro no tiene servidores. Solo leen tus notas las IA que conectes tú.</dd></div>
+    </dl>
+  </section>
+
+  <section class="instalar" id="instalar">
+    <h2>Se instala en un minuto</h2>
+    <ol>
+      <li><b>Descarga el instalador y ábrelo</b><p>El archivo se llama <code>Cerebro-Instalador.exe</code>. Si el navegador dice que no es una descarga habitual, elige conservarla.</p></li>
+      <li><b>Windows puede avisarte</b><p>Si sale «Windows protegió su PC», pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque el programa es nuevo y aún no lleva una firma de pago.</p></li>
+      <li><b>Empieza por «Quién soy»</b><p>Cuenta a qué te dedicas y cómo quieres que te respondan. Es lo primero que leen tus IA.</p></li>
+    </ol>
+  </section>
+
+  <section class="dudas">
+    <h2>Antes de descargarlo</h2>
+    <dl>
+      <div><dt>Ya uso Obsidian</dt><dd>Puedes traer tus notas, con sus carpetas y sus enlaces. Y descargarlas otra vez cuando quieras.</dd></div>
+      <div><dt>¿Guarda imágenes o PDF?</dt><dd>No, solo texto.</dd></div>
+      <div><dt>¿Hay versión para Mac o para el móvil?</dt><dd>No, solo para Windows.</dd></div>
+      <div><dt>¿Y si lo desinstalo?</dt><dd>Tus notas se quedan en tu PC, en la carpeta <code>%APPDATA%\Cerebro</code>. Si entraste con Google, también siguen allí.</dd></div>
+    </dl>
+  </section>
+
+  <section class="final">
+    <h2>Empieza por ti</h2>
+    <a class="bajar" href="https://github.com/omarotru66-sys/cerebro/releases/latest/download/Cerebro-Instalador.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Descargar para Windows</a>
+    <p class="pie" data-pie>Gratis. 109 MB, para Windows 10 u 11 de 64 bits.</p>
+    <img class="sol" src="medios/sol.webp" width="1360" height="640" alt="" loading="lazy">
+  </section>
+</main>
+<footer><span>Cerebro 1.1</span><a href="https://github.com/omarotru66-sys/cerebro/releases">Todas las versiones</a></footer>
+
+<script>
+const v = document.getElementById('mapa'), b = document.getElementById('pausa'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const pinta = () => { b.setAttribute('aria-label', v.paused ? 'Mover el mapa' : 'Parar el vídeo'); b.querySelector('path').setAttribute('d', v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'); };
+v.onplay = v.onpause = pinta; b.onclick = () => v.paused ? v.play() : v.pause();
+if (!quieto.matches) v.play().catch(pinta); pinta();
+// En el móvil o en otro sistema se avisa antes de bajar 109 MB que no sirven ahí
+if (!/Windows NT/.test(navigator.userAgent)) document.querySelectorAll('[data-pie]').forEach(p => p.textContent = 'Es solo para Windows 10 u 11. Abre esta página en tu PC para instalarlo.');
+</script>
+</body>
+</html>
