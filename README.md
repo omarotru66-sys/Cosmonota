@@ -6,7 +6,7 @@ Programa gratis para Windows que guarda tus notas en un mapa de planetas. Claude
 
 Si Windows muestra «Windows protegió su PC», pulsa **Más información** y luego **Ejecutar de todas formas**. Sale porque el programa es nuevo y aún no lleva una firma de pago.
 
-Aquí están la página y el instalador de la versión 1.2.0. Su huella SHA-256 es `a339ee25790b80a9f8902b0a289be19a89eda648daecb2ebb05d19d373bf71df`.
+Aquí están la página y el instalador de la versión 1.3.0. Su huella SHA-256 es `e01d7b5800f43b0b56e04c9ac86faec75442c64b1854f618681bae57c3a94c19`.
 
 Hasta la versión 1.1 se llamaba Cerebro. Si lo tenías, instala este encima: lo reemplaza y tus notas siguen ahí.
 
